@@ -31,7 +31,7 @@
         "name": "Outdoor coil temperature"
       },
       "suction_temp": {
-        "name": "Suction line temperature"
+        "name": "Suction temperature"
       },
       "discharge_temp": {
         "name": "Discharge temperature"
@@ -40,7 +40,7 @@
         "name": "Suction pressure"
       },
       "superheat": {
-        "name": "Superheat"
+        "name": "Suction superheat"
       },
       "subcooling": {
         "name": "Subcooling"
@@ -67,13 +67,13 @@
         "name": "Commanded stage"
       },
       "line_voltage": {
-        "name": "Line voltage"
+        "name": "AC line voltage"
       },
       "blower_rpm": {
-        "name": "Blower speed"
+        "name": "Blower RPM"
       },
       "airflow": {
-        "name": "Airflow"
+        "name": "Indoor airflow"
       },
       "heat_hours": {
         "name": "Heating hours"
@@ -122,6 +122,15 @@
       },
       "high_heat_cycles": {
         "name": "High heat cycles"
+      },
+      "discharge_superheat": {
+        "name": "Discharge superheat"
+      },
+      "electric_heat_hours": {
+        "name": "Electric heat hours"
+      },
+      "electric_heat_cycles": {
+        "name": "Electric heat cycles"
       }
     },
     "binary_sensor": {

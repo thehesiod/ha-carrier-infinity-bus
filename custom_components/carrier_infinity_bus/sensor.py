@@ -64,7 +64,9 @@ def _rpm(key: str, enabled: bool = True) -> SensorEntityDescription:
 
 
 def _hours(key: str) -> SensorEntityDescription:
+    # Furnace stage counters (low/med/high heat) are meaningless on a fan coil, so start disabled.
     return SensorEntityDescription(
+        entity_registry_enabled_default=not key.startswith(("low_", "med_", "high_")),
         key=key,
         translation_key=key,
         device_class=SensorDeviceClass.DURATION,
@@ -75,7 +77,9 @@ def _hours(key: str) -> SensorEntityDescription:
 
 
 def _cycles(key: str) -> SensorEntityDescription:
+    # Furnace stage counters (low/med/high heat) are meaningless on a fan coil, so start disabled.
     return SensorEntityDescription(
+        entity_registry_enabled_default=not key.startswith(("low_", "med_", "high_")),
         key=key,
         translation_key=key,
         state_class=SensorStateClass.TOTAL_INCREASING,
@@ -100,6 +104,7 @@ SENSORS: dict[str, SensorEntityDescription] = {
         ),
         _delta("superheat"),
         _delta("subcooling"),
+        _delta("discharge_superheat"),
         _delta("superheat_target", enabled=False),
         _delta("subcooling_target", enabled=False),
         _rpm("compressor_rpm"),
@@ -137,6 +142,7 @@ SENSORS: dict[str, SensorEntityDescription] = {
                 "defrost_hours",
                 "poweron_hours",
                 "blower_hours",
+                "electric_heat_hours",
                 "low_heat_hours",
                 "med_heat_hours",
                 "high_heat_hours",
@@ -150,6 +156,7 @@ SENSORS: dict[str, SensorEntityDescription] = {
                 "defrost_cycles",
                 "poweron_cycles",
                 "blower_cycles",
+                "electric_heat_cycles",
                 "low_heat_cycles",
                 "med_heat_cycles",
                 "high_heat_cycles",

@@ -123,6 +123,9 @@ IDU_COUNTER_KEYS = {
     0x2C: "poweron_hours",
     0x2D: "blower_cycles",
     0x2E: "blower_hours",
+    # Confirmed against the fan coil "electric heat lifetime hours" and cycle screens (517 cycles, 204 h).
+    0x34: "electric_heat_cycles",
+    0x37: "electric_heat_hours",
 }
 
 
@@ -210,6 +213,12 @@ def _odu_floats(d: bytes) -> dict[str, Any]:
     return {k: x for k, x in out.items() if x is not None}
 
 
+def _odu_0613(d: bytes) -> dict[str, Any]:
+    # Float at offset 43 matches the thermostat's HP status "discharge superheat".
+    v = _float(d[43:47]) if len(d) >= 47 else None
+    return {"discharge_superheat": v} if v is not None else {}
+
+
 def _idu_status(d: bytes) -> dict[str, Any]:
     if len(d) < 3:
         return {}
@@ -233,6 +242,7 @@ REPLY_DECODERS = {
     (CLASS_OUTDOOR, "0605"): lambda d: _commanded_stage(d),
     (CLASS_OUTDOOR, "0608"): _odu_demand,
     (CLASS_OUTDOOR, "060e"): _odu_stage,
+    (CLASS_OUTDOOR, "0613"): _odu_0613,
     (CLASS_OUTDOOR, "061f"): _odu_floats,
     (CLASS_INDOOR, "0104"): _device_info,
     (CLASS_INDOOR, "0306"): _idu_status,

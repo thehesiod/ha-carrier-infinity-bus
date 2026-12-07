@@ -126,3 +126,17 @@ def test_implausible_temperature_dropped():
 
 def test_reads_are_ignored():
     assert _decode(_frame(0x56, 0x20, p.CMD_READ, b"\x00\x03\x02").hex()) is None
+
+
+def test_electric_heat_counters():
+    """Keys 0x34 / 0x37 match the fan coil's electric heat cycles (517) and hours (204) screens."""
+    _, cycles = _decode(_by_register("idu_cycle_counters(0310)")["hex"])
+    _, hours = _decode(_by_register("idu_runtime_hours(0311)")["hex"])
+    assert cycles["electric_heat_cycles"] == 517 and hours["electric_heat_hours"] == 204
+    assert cycles["blower_cycles"] == 23730 and hours["poweron_hours"] == 37643 and hours["blower_hours"] == 7636
+
+
+def test_discharge_superheat():
+    data = bytes(43) + struct.pack(">f", 69.56) + bytes(38)
+    _, values = _decode(_frame(0x20, 0x56, p.CMD_REPLY, b"\x00\x06\x13" + data).hex())
+    assert values["discharge_superheat"] == pytest.approx(69.56)
