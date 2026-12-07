@@ -1,0 +1,139 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "RS-485 adapter on the ABCD bus",
+        "description": "Address of a TCP serial adapter (for example a Waveshare RS485 TO ETH in TCP server mode, 38400 8N1) wired to the A and B terminals. The integration only listens; it never writes to the bus.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP address or hostname of the adapter.",
+          "port": "The adapter's TCP server port."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the adapter.",
+      "no_frames": "Connected, but heard no valid bus frames in 15 seconds. Check the A/B wiring and the 38400 8N1 serial settings."
+    },
+    "abort": {
+      "already_configured": "This adapter is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "outdoor_temp": {
+        "name": "Outdoor air temperature"
+      },
+      "coil_temp": {
+        "name": "Outdoor coil temperature"
+      },
+      "suction_temp": {
+        "name": "Suction line temperature"
+      },
+      "discharge_temp": {
+        "name": "Discharge temperature"
+      },
+      "suction_pressure": {
+        "name": "Suction pressure"
+      },
+      "superheat": {
+        "name": "Superheat"
+      },
+      "subcooling": {
+        "name": "Subcooling"
+      },
+      "superheat_target": {
+        "name": "Superheat target"
+      },
+      "subcooling_target": {
+        "name": "Subcooling target"
+      },
+      "compressor_rpm": {
+        "name": "Compressor speed"
+      },
+      "compressor_target_rpm": {
+        "name": "Compressor target speed"
+      },
+      "compressor_frequency": {
+        "name": "Compressor frequency"
+      },
+      "compressor_stage": {
+        "name": "Compressor stage"
+      },
+      "commanded_stage": {
+        "name": "Commanded stage"
+      },
+      "line_voltage": {
+        "name": "Line voltage"
+      },
+      "blower_rpm": {
+        "name": "Blower speed"
+      },
+      "airflow": {
+        "name": "Airflow"
+      },
+      "heat_hours": {
+        "name": "Heating hours"
+      },
+      "cool_hours": {
+        "name": "Cooling hours"
+      },
+      "defrost_hours": {
+        "name": "Defrost hours"
+      },
+      "poweron_hours": {
+        "name": "Powered-on hours"
+      },
+      "blower_hours": {
+        "name": "Blower hours"
+      },
+      "low_heat_hours": {
+        "name": "Low heat hours"
+      },
+      "med_heat_hours": {
+        "name": "Medium heat hours"
+      },
+      "high_heat_hours": {
+        "name": "High heat hours"
+      },
+      "heat_cycles": {
+        "name": "Heating cycles"
+      },
+      "cool_cycles": {
+        "name": "Cooling cycles"
+      },
+      "defrost_cycles": {
+        "name": "Defrost cycles"
+      },
+      "poweron_cycles": {
+        "name": "Power-on cycles"
+      },
+      "blower_cycles": {
+        "name": "Blower cycles"
+      },
+      "low_heat_cycles": {
+        "name": "Low heat cycles"
+      },
+      "med_heat_cycles": {
+        "name": "Medium heat cycles"
+      },
+      "high_heat_cycles": {
+        "name": "High heat cycles"
+      }
+    },
+    "binary_sensor": {
+      "compressor_running": {
+        "name": "Compressor"
+      },
+      "blower_running": {
+        "name": "Blower"
+      },
+      "bus_connected": {
+        "name": "Bus connection"
+      }
+    }
+  }
+}
