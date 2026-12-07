@@ -32,7 +32,7 @@ listener such as Infinitude if the adapter accepts several connections.
 ## Installation
 
 ### HACS
-1. HACS → ⋮ → *Custom repositories* → add `https://github.com/thehesiod/ha-carrier-infinity-bus` as *Integration*.
+1. HACS â†’ â‹® â†’ *Custom repositories* â†’ add `https://github.com/thehesiod/ha-carrier-infinity-bus` as *Integration*.
 2. Install **Carrier Infinity ABCD Bus** and restart Home Assistant.
 
 ### Manual
@@ -40,13 +40,13 @@ Copy `custom_components/carrier_infinity_bus` into your `config/custom_component
 
 ## Setup
 
-*Settings → Devices & services → Add integration → Carrier Infinity ABCD Bus*, then enter the
+*Settings â†’ Devices & services â†’ Add integration â†’ Carrier Infinity ABCD Bus*, then enter the
 adapter's IP address and TCP port (Waveshare default 4196). Setup checks that valid frames arrive.
 
 ## Notes
 
-- Temperatures are reported in °F as sent on the bus; Home Assistant converts them to your unit
-  system. Superheat and subcooling are temperature *differences* and stay in °F.
+- Temperatures are reported in Â°F as sent on the bus; Home Assistant converts them to your unit
+  system. Superheat and subcooling are temperature *differences* and stay in Â°F.
 - Values update as the thermostat polls the units (about every 5 seconds). A unit that goes quiet
   for 2 minutes shows as unavailable.
 - Register meanings come from [Infinitude](https://github.com/nebulous/infinitude)'s reverse
@@ -63,3 +63,7 @@ ruff check .
 
 The decoder (`protocol.py`) has no Home Assistant dependencies; tests replay frames captured from a
 live system and compare against Infinitude's decoding.
+
+## License
+
+MIT. Register layouts are derived from [Infinitude](https://github.com/nebulous/infinitude) (MIT, Copyright (c) 2015 John Lifsey).
