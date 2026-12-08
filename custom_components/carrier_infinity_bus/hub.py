@@ -86,14 +86,17 @@ class InfinityBus:
                 self._parser = FrameParser()
                 connected_at = time.monotonic()
                 while True:
-                    chunk = await asyncio.wait_for(reader.read(4096), READ_TIMEOUT)
+                    # Each read only gets the time left before the valid-frame deadline, so garbage traffic can't
+                    # stretch it: no CRC-valid frame for READ_TIMEOUT means the bus is gone.
+                    remaining = READ_TIMEOUT - (time.monotonic() - max(self.last_frame, connected_at))
+                    if remaining <= 0:
+                        raise ConnectionError("no valid frames from the adapter")
+                    chunk = await asyncio.wait_for(reader.read(4096), remaining)
                     if not chunk:
                         raise ConnectionError("adapter closed the connection")
                     if self._handle(chunk):
                         delay = 1
                         self._set_connected(True)
-                    elif time.monotonic() - max(self.last_frame, connected_at) > READ_TIMEOUT:
-                        raise ConnectionError("no valid frames from the adapter")
             except asyncio.CancelledError:
                 raise
             except (OSError, TimeoutError, ConnectionError) as err:
