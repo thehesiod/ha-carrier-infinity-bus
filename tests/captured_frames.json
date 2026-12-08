@@ -1,0 +1,334 @@
+[
+ {
+  "hex": "200142012b00000600031024002908320000003300000034000205270021a32b00005e2d005cb23e0000003f0000014000014bf9e4",
+  "infinitude": {
+   "idu_cycle_counters(0310)": {
+    "entry": [
+     {
+      "b1": 0,
+      "b2": 41,
+      "b3": 8,
+      "key": 36,
+      "name": "high_heat_cycles",
+      "value": 10504
+     },
+     {
+      "b1": 0,
+      "b2": 0,
+      "b3": 0,
+      "key": 50,
+      "name": "unknown_0x32",
+      "value": 0
+     },
+     {
+      "b1": 0,
+      "b2": 0,
+      "b3": 0,
+      "key": 51,
+      "name": "unknown_0x33",
+      "value": 0
+     },
+     {
+      "b1": 0,
+      "b2": 2,
+      "b3": 5,
+      "key": 52,
+      "name": "unknown_0x34",
+      "value": 517
+     },
+     {
+      "b1": 0,
+      "b2": 33,
+      "b3": 163,
+      "key": 39,
+      "name": "unknown_0x27",
+      "value": 8611
+     },
+     {
+      "b1": 0,
+      "b2": 0,
+      "b3": 94,
+      "key": 43,
+      "name": "poweron_cycles",
+      "value": 94
+     },
+     {
+      "b1": 0,
+      "b2": 92,
+      "b3": 178,
+      "key": 45,
+      "name": "blower_cycles",
+      "value": 23730
+     },
+     {
+      "b1": 0,
+      "b2": 0,
+      "b3": 0,
+      "key": 62,
+      "name": "unknown_0x3E",
+      "value": 0
+     },
+     {
+      "b1": 0,
+      "b2": 0,
+      "b3": 1,
+      "key": 63,
+      "name": "unknown_0x3F",
+      "value": 1
+     },
+     {
+      "b1": 0,
+      "b2": 1,
+      "b3": 75,
+      "key": 64,
+      "name": "unknown_0x40",
+      "value": 331
+     }
+    ]
+   }
+  }
+ },
+ {
+  "hex": "200142012b000006000311260021493500000036000000370000cc290009132e001dd42c00930b450000004600000047000037399e",
+  "infinitude": {
+   "idu_runtime_hours(0311)": {
+    "entry": [
+     {
+      "b1": 0,
+      "b2": 33,
+      "b3": 73,
+      "key": 38,
+      "name": "high_heat_hours",
+      "value": 8521
+     },
+     {
+      "b1": 0,
+      "b2": 0,
+      "b3": 0,
+      "key": 53,
+      "name": "unknown_0x35",
+      "value": 0
+     },
+     {
+      "b1": 0,
+      "b2": 0,
+      "b3": 0,
+      "key": 54,
+      "name": "unknown_0x36",
+      "value": 0
+     },
+     {
+      "b1": 0,
+      "b2": 0,
+      "b3": 204,
+      "key": 55,
+      "name": "unknown_0x37",
+      "value": 204
+     },
+     {
+      "b1": 0,
+      "b2": 9,
+      "b3": 19,
+      "key": 41,
+      "name": "unknown_0x29",
+      "value": 2323
+     },
+     {
+      "b1": 0,
+      "b2": 29,
+      "b3": 212,
+      "key": 46,
+      "name": "blower_hours",
+      "value": 7636
+     },
+     {
+      "b1": 0,
+      "b2": 147,
+      "b3": 11,
+      "key": 44,
+      "name": "poweron_hours",
+      "value": 37643
+     },
+     {
+      "b1": 0,
+      "b2": 0,
+      "b3": 0,
+      "key": 69,
+      "name": "unknown_0x45",
+      "value": 0
+     },
+     {
+      "b1": 0,
+      "b2": 0,
+      "b3": 0,
+      "key": 70,
+      "name": "unknown_0x46",
+      "value": 0
+     },
+     {
+      "b1": 0,
+      "b2": 0,
+      "b3": 55,
+      "key": 71,
+      "name": "unknown_0x47",
+      "value": 55
+     }
+    ]
+   }
+  }
+ },
+ {
+  "hex": "200156010a000006000605000000000100008a19",
+  "infinitude": {
+   "odu_commanded_stage(0605)": {
+    "commanded_stage": 0
+   }
+  }
+ },
+ {
+  "hex": "200142010a00000600030d00000000000000ea20",
+  "infinitude": {
+   "sam_status(030d)": {
+    "reserved1": 0,
+    "reserved2": 0,
+    "reserved3": 0,
+    "reserved4": 0,
+    "val1": 0,
+    "val2": 0,
+    "val3": 0
+   }
+  }
+ },
+ {
+  "hex": "200156013b000006000302011102d7011202c5015402ea014a0074014a4554014507380000000000000000045502f0000000000000000000000000015b02e2015c02e2f226",
+  "infinitude": {
+   "odu_temperatures(0302)": {
+    "coil_temp": 709,
+    "coil_threshold": 274,
+    "discharge_temp": 1848,
+    "discharge_threshold": 325,
+    "indoor_amb_thresh": 330,
+    "indoor_ambient": 17748,
+    "liquid_threshold": 330,
+    "outdoor_temp": 727,
+    "outdoor_threshold": 273,
+    "subcooling_degf_int": 116,
+    "suction_temp": 746,
+    "suction_threshold": 340
+   }
+  }
+ },
+ {
+  "hex": "200156010b000006000303013008540152085404b2",
+  "infinitude": {
+   "odu_short_status(0303)": {
+    "status0": 1,
+    "status1": 48,
+    "suction_pressure_psi": 133.25,
+    "suction_pressure_psi_x16": 2132
+   }
+  }
+ },
+ {
+  "hex": "200142010d0000060003060100000000000008f7003916",
+  "infinitude": {
+   "idu_status(0306)": {
+    "blower_rpm": 0,
+    "data": [
+     0,
+     0,
+     0,
+     0,
+     8,
+     247,
+     0
+    ],
+    "status_flags": 1
+   }
+  }
+ },
+ {
+  "hex": "20015601110000060006040000000000000d5c072911940d5c507a",
+  "infinitude": {
+   "odu_compressor_speed(0604)": {
+    "current_rpm": 0,
+    "target_rpm": 0
+   }
+  }
+ },
+ {
+  "hex": "200156010c00000600060800000001000000000088e3",
+  "infinitude": {
+   "odu_demand(0608)": {
+    "compressor_frequency_hz": 0,
+    "compressor_frequency_hz_x10": 0,
+    "saturation": 0,
+    "unknown0": 0,
+    "unknown1": 0,
+    "unknown3": 1,
+    "unknown4": 0
+   }
+  }
+ },
+ {
+  "hex": "200156015500000600061f00418200000000000000000000411c3553000000003d19999a0306070900000000000000000000000001000000000000000000000000000000000000000007080000000000000000000000000000000000005baf",
+  "infinitude": {
+   "odu_floats(061f)": {
+    "discharge_delta": 0,
+    "sub_register": 0,
+    "subcooling_actual": 9.76301860809326,
+    "subcooling_target": 0,
+    "superheat_actual": 0,
+    "superheat_target": 16.25,
+    "unknown_constant": 0.0375000014901161
+   }
+  }
+ },
+ {
+  "hex": "20015601130000060003040118003c011700eb0000000001440000c464",
+  "infinitude": {
+   "odu_status(0304)": {
+    "data": [
+     1,
+     24,
+     0,
+     60,
+     1,
+     23,
+     0
+    ],
+    "line_voltage": 235,
+    "tail": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     68,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ {
+  "hex": "200142011200000600031600000000000000000100010000000050a5",
+  "infinitude": {
+   "idu_config(0316)": {
+    "airflow_cfm": 0,
+    "data": [
+     1,
+     0,
+     1,
+     0
+    ],
+    "elec_heat_cfm": 0,
+    "electric_heat": 0,
+    "flags": 0,
+    "unknown1": 0,
+    "unknown2": 0,
+    "unknown3": 0
+   }
+  }
+ }
+]
