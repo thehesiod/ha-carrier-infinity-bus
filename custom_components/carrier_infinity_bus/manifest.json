@@ -1,0 +1,14 @@
+{
+  "domain": "carrier_infinity_bus",
+  "name": "Carrier Infinity ABCD Bus",
+  "codeowners": [
+    "@thehesiod"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/thehesiod/ha-carrier-infinity-bus",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/thehesiod/ha-carrier-infinity-bus/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}
