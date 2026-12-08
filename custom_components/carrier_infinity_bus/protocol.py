@@ -175,7 +175,8 @@ def _odu_temperatures(d: bytes) -> dict[str, Any]:
         # Saturation temperatures for the two pressures (match R-410A tables against 0303, 2026-12-07 capture).
         out["suction_saturation_temp"] = _temp(struct.unpack(">h", d[50:52])[0])
         out["condensing_temp"] = _temp(struct.unpack(">h", d[54:56])[0])
-    return {k: x for k, x in out.items() if x is not None}
+    # Keep out-of-range readings as None so they replace (clear) the previous value.
+    return out
 
 
 def _odu_short_status(d: bytes) -> dict[str, Any]:

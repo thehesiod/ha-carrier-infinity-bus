@@ -11,13 +11,13 @@ jobs:
   zip:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Set manifest version from the tag
         run: |
           v="${GITHUB_REF_NAME#v}"
           jq --arg v "$v" '.version = $v' custom_components/carrier_infinity_bus/manifest.json > m.json
           mv m.json custom_components/carrier_infinity_bus/manifest.json
       - run: cd custom_components/carrier_infinity_bus && zip -r ../../carrier_infinity_bus.zip .
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           files: carrier_infinity_bus.zip

@@ -84,6 +84,7 @@ class InfinityBus:
                 reader, writer = await asyncio.wait_for(asyncio.open_connection(self.host, self.port), 10)
                 _LOGGER.info("Connected to %s:%s", self.host, self.port)
                 self._parser = FrameParser()
+                connected_at = time.monotonic()
                 while True:
                     chunk = await asyncio.wait_for(reader.read(4096), READ_TIMEOUT)
                     if not chunk:
@@ -91,6 +92,8 @@ class InfinityBus:
                     if self._handle(chunk):
                         delay = 1
                         self._set_connected(True)
+                    elif time.monotonic() - max(self.last_frame, connected_at) > READ_TIMEOUT:
+                        raise ConnectionError("no valid frames from the adapter")
             except asyncio.CancelledError:
                 raise
             except (OSError, TimeoutError, ConnectionError) as err:
@@ -126,7 +129,9 @@ class InfinityBus:
             if unit is None:
                 unit = self.units[addr] = Unit(addr)
             was_fresh = unit.fresh
-            unit.last_seen = now
+            # Thermostat writes are addressed to the unit; only its own replies prove it is alive.
+            if frame.src == addr:
+                unit.last_seen = now
             if (info := values.pop("device_info", None)) and info != unit.info:
                 unit.info = info
                 changed = True

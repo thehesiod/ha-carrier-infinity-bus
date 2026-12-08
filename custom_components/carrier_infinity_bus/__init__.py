@@ -49,5 +49,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: InfinityBusConfigEntry) 
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: InfinityBusConfigEntry) -> bool:
+    if not await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
+        return False
+
     await entry.runtime_data.stop()
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    return True

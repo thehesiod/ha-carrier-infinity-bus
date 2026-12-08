@@ -121,7 +121,7 @@ def test_device_info():
 def test_implausible_temperature_dropped():
     vals = struct.pack(">12h", 0, 16 * 50, 0, 16 * 2000, 0, 0, 0, 0, 0, 0, 0, 0)
     _, values = _decode(_frame(0x20, 0x56, p.CMD_REPLY, b"\x00\x03\x02" + vals).hex())
-    assert values["outdoor_temp"] == 50.0 and "coil_temp" not in values
+    assert values["outdoor_temp"] == 50.0 and values["coil_temp"] is None
 
 
 def test_reads_are_ignored():
