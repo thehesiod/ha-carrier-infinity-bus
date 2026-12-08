@@ -140,3 +140,14 @@ def test_discharge_superheat():
     data = bytes(43) + struct.pack(">f", 69.56) + bytes(38)
     _, values = _decode(_frame(0x20, 0x56, p.CMD_REPLY, b"\x00\x06\x13" + data).hex())
     assert values["discharge_superheat"] == pytest.approx(69.56)
+
+
+def test_pressures_and_saturation_temps():
+    """Heating run at 1658 rpm, 2026-12-07: 93 / 422 psig match R-410A saturation at 27.8 / 120.5 F."""
+    _, short = _decode("200156010b000006000303013005d101521a5d04d7")
+    assert short["suction_pressure"] == 93.1 and short["discharge_pressure"] == 421.8
+    _, temps = _decode(
+        "200156013b0000060003020111025f0112020001540237014a0794014a31dd01450aa600000000000000000455"
+        "02f0000000000000000000000000015b01bd015c0788092a"
+    )
+    assert temps["suction_saturation_temp"] == 27.8 and temps["condensing_temp"] == 120.5

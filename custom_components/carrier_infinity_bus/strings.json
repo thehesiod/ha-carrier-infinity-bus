@@ -39,6 +39,15 @@
       "suction_pressure": {
         "name": "Suction pressure"
       },
+      "discharge_pressure": {
+        "name": "Discharge pressure"
+      },
+      "suction_saturation_temp": {
+        "name": "Suction saturation temperature"
+      },
+      "condensing_temp": {
+        "name": "Condensing temperature"
+      },
       "superheat": {
         "name": "Suction superheat"
       },

@@ -171,13 +171,21 @@ def _odu_temperatures(d: bytes) -> dict[str, Any]:
         "suction_temp": _temp(v[5]),
         "discharge_temp": _temp(v[11]),
     }
+    if len(d) >= 56:
+        # Saturation temperatures for the two pressures (match R-410A tables against 0303, 2026-12-07 capture).
+        out["suction_saturation_temp"] = _temp(struct.unpack(">h", d[50:52])[0])
+        out["condensing_temp"] = _temp(struct.unpack(">h", d[54:56])[0])
     return {k: x for k, x in out.items() if x is not None}
 
 
 def _odu_short_status(d: bytes) -> dict[str, Any]:
     if len(d) < 4:
         return {}
-    return {"suction_pressure": round(int.from_bytes(d[2:4], "big") / 16, 1)}
+    out = {"suction_pressure": round(int.from_bytes(d[2:4], "big") / 16, 1)}
+    if len(d) >= 8:
+        # Discharge (head) pressure, PSIG x16; equals suction pressure when the compressor is off.
+        out["discharge_pressure"] = round(int.from_bytes(d[6:8], "big") / 16, 1)
+    return out
 
 
 def _odu_status(d: bytes) -> dict[str, Any]:
