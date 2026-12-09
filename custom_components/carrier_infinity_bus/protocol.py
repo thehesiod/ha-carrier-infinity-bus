@@ -175,7 +175,8 @@ def _odu_temperatures(d: bytes) -> dict[str, Any]:
         # Saturation temperatures for the two pressures (match R-410A tables against 0303, 2026-12-07 capture).
         out["suction_saturation_temp"] = _temp(struct.unpack(">h", d[50:52])[0])
         out["condensing_temp"] = _temp(struct.unpack(">h", d[54:56])[0])
-    return {k: x for k, x in out.items() if x is not None}
+    # Keep out-of-range readings as None so they replace (clear) the previous value.
+    return out
 
 
 def _odu_short_status(d: bytes) -> dict[str, Any]:
@@ -218,13 +219,14 @@ def _odu_floats(d: bytes) -> dict[str, Any]:
         "subcooling_target": _float(d[9:13]),
         "subcooling": _float(d[13:17]),
     }
-    return {k: x for k, x in out.items() if x is not None}
+    # Keep invalid readings as None so they replace (clear) the previous value.
+    return out
 
 
 def _odu_0613(d: bytes) -> dict[str, Any]:
     # Float at offset 43 matches the thermostat's HP status "discharge superheat".
-    v = _float(d[43:47]) if len(d) >= 47 else None
-    return {"discharge_superheat": v} if v is not None else {}
+    # An invalid reading is None, which clears the previous value.
+    return {"discharge_superheat": _float(d[43:47])} if len(d) >= 47 else {}
 
 
 def _idu_status(d: bytes) -> dict[str, Any]:
@@ -261,8 +263,11 @@ REPLY_DECODERS = {
 
 
 def _commanded_stage(d: bytes) -> dict[str, Any]:
-    v = _float(d[:4]) if len(d) >= 4 else None
-    return {"commanded_stage": round(v)} if v is not None and 0 <= v <= 10 else {}
+    if len(d) < 4:
+        return {}
+    # An out-of-range stage is None, which clears the previous value.
+    v = _float(d[:4])
+    return {"commanded_stage": round(v) if v is not None and 0 <= v <= 10 else None}
 
 
 # Thermostat writes to a unit (the unit never replies with these), keyed by (target class, register).
