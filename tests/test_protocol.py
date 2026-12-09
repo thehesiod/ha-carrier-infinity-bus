@@ -124,6 +124,27 @@ def test_implausible_temperature_dropped():
     assert values["outdoor_temp"] == 50.0 and values["coil_temp"] is None
 
 
+NAN = struct.pack(">f", float("nan"))
+
+
+def test_invalid_floats_clear_previous_value():
+    data = b"\x00" + struct.pack(">f", 10.0) + NAN + struct.pack(">f", 8.0) + struct.pack(">f", 2000.0)
+    _, values = _decode(_frame(0x20, 0x56, p.CMD_REPLY, b"\x00\x06\x1f" + data).hex())
+    assert values == {"superheat_target": 10.0, "superheat": None, "subcooling_target": 8.0, "subcooling": None}
+
+
+def test_invalid_discharge_superheat_clears_previous_value():
+    _, values = _decode(_frame(0x20, 0x56, p.CMD_REPLY, b"\x00\x06\x13" + bytes(43) + NAN).hex())
+    assert values == {"discharge_superheat": None}
+
+
+@pytest.mark.parametrize(("stage", "expected"), [(2.0, 2), (11.0, None), (-1.0, None)])
+def test_commanded_stage_out_of_range_clears(stage, expected):
+    # The thermostat writes the commanded stage to the outdoor unit.
+    _, values = _decode(_frame(0x56, 0x20, p.CMD_WRITE, b"\x00\x06\x05" + struct.pack(">f", stage)).hex())
+    assert values == {"commanded_stage": expected}
+
+
 def test_reads_are_ignored():
     assert _decode(_frame(0x56, 0x20, p.CMD_READ, b"\x00\x03\x02").hex()) is None
 
