@@ -9,8 +9,10 @@ from homeassistant.components.sensor import (
     SensorStateClass,
 )
 from homeassistant.const import (
+    PERCENTAGE,
     REVOLUTIONS_PER_MINUTE,
     EntityCategory,
+    UnitOfElectricCurrent,
     UnitOfElectricPotential,
     UnitOfFrequency,
     UnitOfPressure,
@@ -30,7 +32,7 @@ M = SensorStateClass.MEASUREMENT
 DIAG = EntityCategory.DIAGNOSTIC
 
 
-def _temp(key: str) -> SensorEntityDescription:
+def _temp(key: str, diagnostic: bool = False) -> SensorEntityDescription:
     return SensorEntityDescription(
         key=key,
         translation_key=key,
@@ -38,6 +40,7 @@ def _temp(key: str) -> SensorEntityDescription:
         native_unit_of_measurement=UnitOfTemperature.FAHRENHEIT,
         state_class=M,
         suggested_display_precision=1,
+        entity_category=DIAG if diagnostic else None,
     )
 
 
@@ -136,6 +139,32 @@ SENSORS: dict[str, SensorEntityDescription] = {
             native_unit_of_measurement=UnitOfElectricPotential.VOLT,
             state_class=M,
         ),
+        _rpm("outdoor_fan_rpm"),
+        SensorEntityDescription(
+            key="heating_exv_position",
+            translation_key="heating_exv_position",
+            native_unit_of_measurement=PERCENTAGE,
+            state_class=M,
+        ),
+        SensorEntityDescription(
+            key="line_current",
+            translation_key="line_current",
+            device_class=SensorDeviceClass.CURRENT,
+            native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+            state_class=M,
+            suggested_display_precision=1,
+        ),
+        SensorEntityDescription(
+            key="dc_bus_voltage",
+            translation_key="dc_bus_voltage",
+            device_class=SensorDeviceClass.VOLTAGE,
+            native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+            state_class=M,
+            suggested_display_precision=1,
+            entity_category=DIAG,
+        ),
+        _temp("pfcm_temp", diagnostic=True),
+        _temp("ipm_temp", diagnostic=True),
         _rpm("blower_rpm"),
         SensorEntityDescription(
             key="airflow",

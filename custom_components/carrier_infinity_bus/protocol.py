@@ -197,13 +197,32 @@ def _odu_compressor_speed(d: bytes) -> dict[str, Any]:
     if len(d) < 4:
         return {}
     target, current = struct.unpack(">HH", d[:4])
-    return {"compressor_target_rpm": target, "compressor_rpm": current, "compressor_running": current > 0}
+    out = {"compressor_target_rpm": target, "compressor_rpm": current, "compressor_running": current > 0}
+    if len(d) >= 6:
+        # Matches the thermostat's HP status "outdoor fan speed" (heating run 2026-12-13, incl. 75 rpm after shutdown).
+        out["outdoor_fan_rpm"] = int.from_bytes(d[4:6], "big")
+    return out
 
 
 def _odu_demand(d: bytes) -> dict[str, Any]:
     if len(d) < 7:
         return {}
-    return {"compressor_frequency": round(int.from_bytes(d[5:7], "big") / 10, 1)}
+    # d[2] is the HP status "heating EXV position" in percent (17 -> 21 -> 0 during the 2026-12-13 run).
+    return {"heating_exv_position": d[2], "compressor_frequency": round(int.from_bytes(d[5:7], "big") / 10, 1)}
+
+
+def _odu_inverter(d: bytes) -> dict[str, Any]:
+    """VFD readings matched against HP status page 4 at four points of the 2026-12-13 heating run."""
+    if len(d) < 114:
+        return {}
+    dc_bus, _, line_current = struct.unpack(">HHH", d[98:104])
+    pfcm, ipm = struct.unpack(">hh", d[110:114])
+    return {
+        "dc_bus_voltage": round(dc_bus / 16, 1),
+        "line_current": round(line_current / 256, 1),
+        "pfcm_temp": _temp(pfcm),
+        "ipm_temp": _temp(ipm),
+    }
 
 
 def _odu_stage(d: bytes) -> dict[str, Any]:
@@ -251,6 +270,7 @@ REPLY_DECODERS = {
     (CLASS_OUTDOOR, "0604"): _odu_compressor_speed,
     (CLASS_OUTDOOR, "0605"): lambda d: _commanded_stage(d),
     (CLASS_OUTDOOR, "0608"): _odu_demand,
+    (CLASS_OUTDOOR, "060a"): _odu_inverter,
     (CLASS_OUTDOOR, "060e"): _odu_stage,
     (CLASS_OUTDOOR, "0613"): _odu_0613,
     (CLASS_OUTDOOR, "061f"): _odu_floats,

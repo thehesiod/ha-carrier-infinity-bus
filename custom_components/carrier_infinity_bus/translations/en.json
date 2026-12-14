@@ -140,6 +140,24 @@
       },
       "electric_heat_cycles": {
         "name": "Electric heat cycles"
+      },
+      "outdoor_fan_rpm": {
+        "name": "Outdoor fan speed"
+      },
+      "heating_exv_position": {
+        "name": "Heating EXV position"
+      },
+      "line_current": {
+        "name": "AC line current"
+      },
+      "dc_bus_voltage": {
+        "name": "VFD DC bus voltage"
+      },
+      "pfcm_temp": {
+        "name": "VFD PFCM temperature"
+      },
+      "ipm_temp": {
+        "name": "VFD IPM temperature"
       }
     },
     "binary_sensor": {

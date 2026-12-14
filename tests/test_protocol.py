@@ -172,3 +172,36 @@ def test_pressures_and_saturation_temps():
         "02f0000000000000000000000000015b01bd015c0788092a"
     )
     assert temps["suction_saturation_temp"] == 27.8 and temps["condensing_temp"] == 120.5
+
+
+def test_outdoor_fan_rpm():
+    """HP status at 21:44 on 2026-12-13: compressor 1255 rpm, outdoor fan 350 rpm."""
+    _, values = _decode(_frame(0x20, 0x56, p.CMD_REPLY, b"\x00\x06\x04" + struct.pack(">HHH", 1255, 1255, 350)).hex())
+    assert values["compressor_rpm"] == 1255 and values["outdoor_fan_rpm"] == 350
+
+
+def test_heating_exv_position():
+    data = bytes([0, 0, 21, 0, 0]) + struct.pack(">H", 412)
+    _, values = _decode(_frame(0x20, 0x56, p.CMD_REPLY, b"\x00\x06\x08" + data).hex())
+    assert values == {"heating_exv_position": 21, "compressor_frequency": 41.2}
+
+
+@pytest.mark.parametrize(
+    ("dc_bus", "current", "pfcm", "ipm", "expected"),
+    [
+        # Raw readings from the 2026-12-13 heating run against the thermostat's HP status page 4.
+        (4802, 1734, 841, 1048, (300.1, 6.8, 52.6, 65.5)),
+        (5034, 0, 803, 909, (314.6, 0.0, 50.2, 56.8)),
+    ],
+)
+def test_inverter_readings(dc_bus, current, pfcm, ipm, expected):
+    data = bytearray(114)
+    struct.pack_into(">HHH", data, 98, dc_bus, 0, current)
+    struct.pack_into(">hh", data, 110, pfcm, ipm)
+    _, values = _decode(_frame(0x20, 0x56, p.CMD_REPLY, b"\x00\x06\x0a" + bytes(data)).hex())
+    got = (values["dc_bus_voltage"], values["line_current"], values["pfcm_temp"], values["ipm_temp"])
+    assert got == pytest.approx(expected)
+
+
+def test_short_inverter_frame_ignored():
+    assert _decode(_frame(0x20, 0x56, p.CMD_REPLY, b"\x00\x06\x0a" + bytes(100)).hex()) is None

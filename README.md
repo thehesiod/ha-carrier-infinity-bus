@@ -13,7 +13,8 @@ normally only the installer service screens show:
 | Suction pressure | Airflow (CFM) |
 | Superheat and subcooling (plus their targets, disabled by default) | Heat, blower and power-on hours and cycles |
 | Compressor speed, frequency, stage, commanded stage, running | |
-| Line voltage | |
+| Outdoor fan speed, heating EXV position | |
+| Line voltage and current; inverter DC bus voltage, PFCM and IPM temperatures | |
 | Heating, cooling, defrost and power-on hours and cycles | |
 
 Model, serial number and firmware of each unit are filled in on the device page once the unit
