@@ -135,9 +135,11 @@ class InfinityBus:
             # Thermostat writes are addressed to the unit; only its own replies prove it is alive.
             if frame.src == addr:
                 unit.last_seen = now
-            if (info := values.pop("device_info", None)) and info != unit.info:
-                unit.info = info
-                changed = True
+            if info := values.pop("device_info", None):
+                merged = {**unit.info, **info}
+                if merged != unit.info:
+                    unit.info = merged
+                    changed = True
             new = [k for k in values if k not in unit.values]
             if any(unit.values.get(k) != v for k, v in values.items()) or not was_fresh:
                 changed = True

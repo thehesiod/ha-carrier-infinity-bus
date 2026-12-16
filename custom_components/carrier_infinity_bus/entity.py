@@ -11,7 +11,7 @@ from homeassistant.helpers.entity import Entity, EntityDescription
 
 from .const import DOMAIN, MANUFACTURER, signal_update
 from .hub import InfinityBus
-from .protocol import CLASS_INDOOR, CLASS_OUTDOOR
+from .protocol import CLASS_INDOOR, CLASS_OUTDOOR, device_class
 
 UNIT_NAMES = {CLASS_INDOOR: "Indoor unit", CLASS_OUTDOOR: "Outdoor unit"}
 
@@ -21,7 +21,7 @@ def unit_device_info(bus: InfinityBus, address: int) -> DeviceInfo:
     return DeviceInfo(
         identifiers={(DOMAIN, f"{bus.entry_id}_{address:02x}")},
         manufacturer=MANUFACTURER,
-        name=UNIT_NAMES.get(address >> 4, f"Unit {address:02X}"),
+        name=UNIT_NAMES.get(device_class(address), f"Unit {address:02X}"),
         model=info.get("device") or None,
         model_id=info.get("model") or None,
         serial_number=info.get("serial") or None,
